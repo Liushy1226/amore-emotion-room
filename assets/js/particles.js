@@ -11,8 +11,8 @@
   "use strict";
 
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  // 系统开启「减少动态效果」时不播放自动的聚拢 / 呼吸，但鼠标或手指主动碰出来的粒子仍然保留
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion) return;
   if (typeof CanvasRenderingContext2D === "undefined") return;
 
   function createField(room) {
@@ -48,6 +48,7 @@
     let lastT = 0;
     let visible = false;
     let built = false;
+    let emptyTries = 0;
 
     const pointer = {
       x: 0,
@@ -169,7 +170,17 @@
           next.push(p);
         }
       }
-      if (!next.length) return;
+      if (!next.length) {
+        // 极少数浏览器（如部分 Safari）图片刚解析完时可能暂时画不出像素：稍后重试几次
+        if (!built && emptyTries < 8) {
+          emptyTries += 1;
+          setTimeout(function () {
+            if (activePose) buildPose(activePose, false);
+          }, 200);
+        }
+        return;
+      }
+      emptyTries = 0;
 
       particles = next;
       colors = nextColors;
@@ -351,17 +362,23 @@
     /* ---------- 切换姿态时重建，并带聚拢动画 ---------- */
 
     function whenReady(img, assemble) {
+      const wantAssemble = assemble && !reduceMotion;
+      const build = () => {
+        if (img === activePose) buildPose(img, wantAssemble);
+      };
+      // Safari 里 complete 为真不代表已解码完成，drawImage 可能画出空白；先 decode 再采样
+      const decoded = () => {
+        if (typeof img.decode === "function") {
+          img.decode().then(build, build);
+        } else {
+          build();
+        }
+      };
       if (img.complete && img.naturalWidth) {
-        buildPose(img, assemble);
+        decoded();
         return;
       }
-      img.addEventListener(
-        "load",
-        () => {
-          if (img === activePose) buildPose(img, assemble);
-        },
-        { once: true }
-      );
+      img.addEventListener("load", decoded, { once: true });
     }
 
     const mo = new MutationObserver(() => {
