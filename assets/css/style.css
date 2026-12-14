@@ -518,6 +518,11 @@ button {
   visibility: hidden;
 }
 
+.room.has-particles {
+  /* 触摸设备：垂直滑动照常滚动页面，横向划过房间才会推动粒子 */
+  touch-action: pan-y;
+}
+
 /* 角色对外说话 */
 .speech {
   position: absolute;

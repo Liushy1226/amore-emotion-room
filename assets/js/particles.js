@@ -3,7 +3,8 @@
    右侧「AMORE'S ROOM」里的小人不再只是一张图：
    它由几千颗粒子拼成，鼠标经过 / 按下时粒子被推开、分裂，
    手臂移开后它们会自己慢慢聚回原来的样子。
-   只在支持悬停指针的设备上启用；开启「减少动效」时保持原样。
+   电脑用鼠标悬停，手机 / 平板用手指按住划过（松手后聚回）；
+   开启「减少动效」的用户保持静态立绘。
    ============================================================ */
 
 (function () {
@@ -11,8 +12,7 @@
 
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (reduceMotion || !finePointer) return;
+  if (reduceMotion) return;
   if (typeof CanvasRenderingContext2D === "undefined") return;
 
   function createField(room) {
@@ -300,11 +300,7 @@
 
     /* ---------- 事件 ---------- */
 
-    room.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch") return;
-      const r = room.getBoundingClientRect();
-      const x = e.clientX - r.left;
-      const y = e.clientY - r.top;
+    function setPointer(x, y) {
       const now = performance.now();
       if (pointer.inside) {
         const dt = Math.max(0.008, (now - pointer.lastT) / 1000);
@@ -318,18 +314,39 @@
       pointer.lastT = now;
       pointer.inside = true;
       kick();
-    });
+    }
 
-    room.addEventListener("pointerleave", () => {
-      pointer.inside = false;
-      kick();
+    // 鼠标：移进来就是「在窗口里」；触摸：按住 / 划过才在窗口里
+    room.addEventListener("pointermove", (e) => {
+      const r = room.getBoundingClientRect();
+      setPointer(e.clientX - r.left, e.clientY - r.top);
     });
 
     room.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "touch") return;
       const r = room.getBoundingClientRect();
-      burst(e.clientX - r.left, e.clientY - r.top);
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      pointer.x = x;
+      pointer.y = y;
+      pointer.lastX = x;
+      pointer.lastY = y;
+      pointer.lastT = performance.now();
+      pointer.inside = true;
+      burst(x, y);
     });
+
+    function release(e) {
+      // 鼠标离开窗口（pointerleave）；或手指抬起 / 被页面滚动取消（touch）
+      if (e.type === "pointerleave" || e.pointerType === "touch") {
+        pointer.inside = false;
+        pointer.vx = 0;
+        pointer.vy = 0;
+        kick();
+      }
+    }
+    room.addEventListener("pointerleave", release);
+    room.addEventListener("pointerup", release);
+    room.addEventListener("pointercancel", release);
 
     /* ---------- 切换姿态时重建，并带聚拢动画 ---------- */
 
