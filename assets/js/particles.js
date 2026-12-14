@@ -77,7 +77,7 @@
       const ox = wrapR.left - roomR.left;
       const oy = wrapR.top - roomR.top;
 
-      const SW = 190; // 采样宽度：越大粒子越密
+      const SW = 270; // 采样宽度：越大粒子越密（190 → 270 约等于粒子数量翻倍）
       const SH = Math.max(1, Math.round((SW * wh) / ww));
       const off = document.createElement("canvas");
       off.width = SW;
