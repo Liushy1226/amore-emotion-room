@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMORE · 一个装得下坏情绪的房间</title>
+<meta name="description" content="AMORE 是一个可以互动的情绪空间：把今天的心事写下来，揉成一团，再决定怎么放下它。">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="experience">
+
+<!-- ============ 顶栏 ============ -->
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="bag-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.1 4.5 L18.3 3.4 L19.4 17.7 L17.9 16.4 L16.6 18.1 L15.2 16.5 L13.8 18.2 L12.4 16.6 L11 18.1 L9.6 16.5 L8.2 17.9 L6.8 16.4 L5.5 17.6 Z" fill="currentColor"/><path d="M9.3 7.3 L11.5 9.5 M11.5 7.3 L9.3 9.5" fill="none" stroke="#0a0a09" stroke-width="1.6" stroke-linecap="round"/><path d="M13.2 7.6 L15.4 9.8 M15.4 7.6 L13.2 9.8" fill="none" stroke="#0a0a09" stroke-width="1.6" stroke-linecap="round"/><path d="M10.4 12.7 q1.7 1.3 3.4 0" fill="none" stroke="#0a0a09" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span>AMORE<small>情绪房间</small></span>
+  </a>
+  <nav class="nav">
+    <a href="index.html" aria-current="page">体验 <span class="en">EXPERIENCE</span></a>
+    <a href="journal.html">手记 <span class="en">JOURNAL</span></a>
+    <a href="about.html">角色 <span class="en">ABOUT</span></a>
+    <a href="gallery.html">视觉 <span class="en">VISUAL</span></a>
+  </nav>
+  <button class="sound-btn" id="soundToggle" aria-label="声音开关" data-on="false" type="button" aria-pressed="false">
+    <span class="dot"></span><span id="soundLabel">打开声音</span>
+  </button>
+</header>
+
+<!-- ============ 首屏 ============ -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">◆ AMORE / AN EMOTIONAL SPACE</p>
+    <h1>今天的你，<span>是什么天气？</span></h1>
+    <p>这里不用表现，不用打分，不用汇报。你可以只是坐着，也可以把心里那团东西，揉出来看看。</p>
+    <div class="hero-actions">
+      <a class="btn btn--solid" href="#act-01">开始这次体验 <span class="arrow">↗</span></a>
+      <a class="btn btn--ghost" href="#act-04">什么都不做，也可以</a>
+    </div>
+  </div>
+
+  <div class="room" id="heroRoom">
+    <span class="room-label">◆ AMORE'S ROOM</span>
+    <span class="room-tag" id="heroTag">心情暗号 · 未知</span>
+    <div class="pose-wrap">
+      <img class="pose is-active" data-pose="depressed" src="assets/img/poses/pose-depressed.webp" alt="Amore 低着头">
+      <img class="pose" data-pose="anxious" src="assets/img/poses/pose-anxious.webp" alt="Amore 站着发呆">
+      <img class="pose" data-pose="angry" src="assets/img/poses/pose-angry.webp" alt="Amore 生气">
+      <img class="pose" data-pose="laugh" src="assets/img/poses/pose-laugh.webp" alt="Amore 大笑">
+      <img class="pose" data-pose="happy" src="assets/img/poses/pose-happy.webp" alt="Amore 开心">
+      <img class="pose" data-pose="cry" src="assets/img/poses/pose-cry.webp" alt="Amore 想哭">
+    </div>
+    <p class="speech is-on" id="heroSpeech"><b>AMORE</b><span>先坐一会儿吧。这里不赶时间。</span></p>
+  </div>
+
+  <div class="hero-meta">
+    <span>CHAPTER 01—04</span>
+    <span>SCROLL TO FEEL MORE</span>
+  </div>
+  <span class="scroll-hint">往下滑一点</span>
+</section>
+
+<!-- 情绪海报滚动带 -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <img src="assets/img/posters/poster-depressed.webp" alt="">
+    <img src="assets/img/posters/poster-laugh.webp" alt="">
+    <img src="assets/img/posters/poster-angry.webp" alt="">
+    <img src="assets/img/posters/poster-happy.webp" alt="">
+    <img src="assets/img/posters/poster-cry.webp" alt="">
+    <img src="assets/img/posters/poster-depressed.webp" alt="">
+    <img src="assets/img/posters/poster-laugh.webp" alt="">
+    <img src="assets/img/posters/poster-angry.webp" alt="">
+    <img src="assets/img/posters/poster-happy.webp" alt="">
+    <img src="assets/img/posters/poster-cry.webp" alt="">
+  </div>
+</div>
+
+<!-- ============ 01 情绪天气 ============ -->
+<section class="section" id="act-01">
+  <div class="section-head reveal">
+    <p class="eyebrow eyebrow--lime">01 — EMOTION DETECTOR</p>
+    <p class="eyebrow">选一个最像此刻的</p>
+  </div>
+
+  <div class="weather-grid">
+    <div class="reveal">
+      <h2 class="display">看看心里的<br>天空</h2>
+      <p class="lead" style="margin-top:20px">
+        情绪没有名字的时候最难熬。先给它一个天气，它就从一团雾，变成一件可以被看见的事。
+      </p>
+
+      <div class="weather-list" id="weatherList" role="group" aria-label="选择情绪天气">
+        <button class="weather-item" data-weather="rain" data-pose="cry" type="button" aria-pressed="false">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 14.6h9.1a3.4 3.4 0 0 0 .3-6.8 5.1 5.1 0 0 0-9.7 1.2 2.9 2.9 0 0 0 .3 5.6Z"/><path d="M8.6 17.4 7.8 19.6M12 17.4l-.8 2.2M15.4 17.4l-.8 2.2"/></svg></span><span class="name">下雨</span>
+          <span class="hint">想把所有声音关掉</span><span class="go">↗</span>
+        </button>
+        <button class="weather-item" data-weather="fog" data-pose="anxious" type="button" aria-pressed="false">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11M8 12.5h11M5 16h11"/></svg></span><span class="name">起雾</span>
+          <span class="hint">看不清前面的路</span><span class="go">↗</span>
+        </button>
+        <button class="weather-item" data-weather="wind" data-pose="angry" type="button" aria-pressed="false">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h9a2.2 2.2 0 1 0-2.2-2.2M4 12.6h12.5a2.2 2.2 0 1 1-2.2 2.2M4 16.2h6.4"/></svg></span><span class="name">刮风</span>
+          <span class="hint">一直在晃，停不下来</span><span class="go">↗</span>
+        </button>
+        <button class="weather-item" data-weather="cloudy" data-pose="depressed" type="button" aria-pressed="false">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 16.8h9.3a3.5 3.5 0 0 0 .3-7 5.2 5.2 0 0 0-9.9 1.2 3 3 0 0 0 .3 5.8Z"/></svg></span><span class="name">阴天</span>
+          <span class="hint">没有很难过，就是没什么力气</span><span class="go">↗</span>
+        </button>
+        <button class="weather-item" data-weather="clear" data-pose="happy" type="button" aria-pressed="false">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></span><span class="name">放晴</span>
+          <span class="hint">今天还不错</span><span class="go">↗</span>
+        </button>
+        <button class="weather-item" data-weather="rainbow" data-pose="laugh" type="button" aria-pressed="false">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M7.4 18a4.6 4.6 0 0 1 9.2 0"/></svg></span><span class="name">彩虹</span>
+          <span class="hint">雨停了，还留了一点颜色</span><span class="go">↗</span>
+        </button>
+      </div>
+      <p class="micro" style="margin-top:16px">不用挑最准确的。挑一个就行，随时可以换。</p>
+    </div>
+
+    <div class="room reveal" id="weatherRoom">
+      <span class="room-label">◆ AMORE'S ROOM</span>
+      <span class="room-tag" id="weatherTag">心情暗号 · 未知</span>
+      <div class="pose-wrap">
+        <img class="pose is-active" data-pose="depressed" src="assets/img/poses/pose-depressed.webp" alt="">
+        <img class="pose" data-pose="anxious" src="assets/img/poses/pose-anxious.webp" alt="">
+        <img class="pose" data-pose="angry" src="assets/img/poses/pose-angry.webp" alt="">
+        <img class="pose" data-pose="laugh" src="assets/img/poses/pose-laugh.webp" alt="">
+        <img class="pose" data-pose="happy" src="assets/img/poses/pose-happy.webp" alt="">
+        <img class="pose" data-pose="cry" src="assets/img/poses/pose-cry.webp" alt="">
+      </div>
+      <p class="speech is-on" id="weatherSpeech"><b>AMORE</b><span>今天的天空是什么颜色的？</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 发生了什么 ============ -->
+<section class="section" id="act-02">
+  <div class="section-head reveal">
+    <p class="eyebrow eyebrow--lime">02 — NAME THE MOMENT</p>
+    <p class="eyebrow">可以跳过</p>
+  </div>
+
+  <div class="weather-grid">
+    <div class="reveal">
+      <h2 class="display">发生什么了？</h2>
+      <p class="lead" style="margin-top:18px">
+        不用讲完整，也不用讲道理。把那个压着你的东西，从脑子里挪到纸上一点点就好。
+      </p>
+
+      <div class="chips" id="tagList" role="group" aria-label="选择发生了什么">
+        <button class="chip" type="button" aria-pressed="false">被比较</button>
+        <button class="chip" type="button" aria-pressed="false">怕让人失望</button>
+        <button class="chip" type="button" aria-pressed="false">事情做不完</button>
+        <button class="chip" type="button" aria-pressed="false">说不出口</button>
+        <button class="chip" type="button" aria-pressed="false">睡不好</button>
+        <button class="chip" type="button" aria-pressed="false">不知道在急什么</button>
+        <button class="chip" type="button" aria-pressed="false">单纯就是累</button>
+      </div>
+
+      <label class="micro" for="noteInput">如果想说点什么（只有你自己看得见）</label>
+      <textarea class="note-field" id="noteInput" maxlength="240"
+        placeholder="比如：明明很努力了，还是觉得自己不够……"></textarea>
+
+      <div class="form-foot">
+        <button class="btn btn--solid" id="toCrumple" type="button">把它揉成一团 <span class="arrow">↗</span></button>
+        <a class="btn btn--ghost" href="#act-04">今天先不写了</a>
+      </div>
+      <p class="micro" style="margin-top:14px">
+        写下来的内容只会留在你自己的浏览器里，不会上传，也不会打分。
+      </p>
+    </div>
+
+    <div class="room reveal">
+      <span class="room-label">◆ AMORE'S ROOM</span>
+      <span class="room-tag">心情暗号 · 只在此刻</span>
+      <div class="pose-wrap">
+        <img class="pose is-active" data-pose="cry" src="assets/img/poses/pose-cry.webp" alt="">
+        <img class="pose" data-pose="depressed" src="assets/img/poses/pose-depressed.webp" alt="">
+        <img class="pose" data-pose="anxious" src="assets/img/poses/pose-anxious.webp" alt="">
+        <img class="pose" data-pose="angry" src="assets/img/poses/pose-angry.webp" alt="">
+        <img class="pose" data-pose="laugh" src="assets/img/poses/pose-laugh.webp" alt="">
+        <img class="pose" data-pose="happy" src="assets/img/poses/pose-happy.webp" alt="">
+      </div>
+      <p class="speech is-on" id="momentSpeech"><b>AMORE</b><span>我听见了。你不用一个人装下所有事情。</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 揉纸团 ============ -->
+<section class="section" id="act-03">
+  <div class="section-head reveal">
+    <p class="eyebrow eyebrow--lime">03 — THE RELEASE</p>
+    <p class="eyebrow">拖一拖 · 按一按</p>
+  </div>
+
+  <div class="weather-grid">
+    <div class="reveal">
+      <h2 class="display">把心事，<br>揉成一团。</h2>
+      <p class="lead" style="margin-top:18px">
+        焦虑在脑子里待太久了。把它拖出来，捏在手上，揉一揉——动作本身就算一场小小的排泄。
+      </p>
+
+      <div style="margin-top:26px; display:grid; gap:12px; max-width:24em">
+        <div style="display:flex; gap:12px; align-items:baseline">
+          <span class="eyebrow eyebrow--lime" style="width:26px">01</span>
+          <span style="font-size:13px;color:var(--muted)">在纸上写下此刻最紧的那件事</span>
+        </div>
+        <div style="display:flex; gap:12px; align-items:baseline">
+          <span class="eyebrow eyebrow--lime" style="width:26px">02</span>
+          <span style="font-size:13px;color:var(--muted)">拖动它、按住它，揉到它变形</span>
+        </div>
+        <div style="display:flex; gap:12px; align-items:baseline">
+          <span class="eyebrow eyebrow--lime" style="width:26px">03</span>
+          <span style="font-size:13px;color:var(--muted)">决定：交出、飞走、埋下，或先放下</span>
+        </div>
+      </div>
+
+      <button class="btn btn--solid" id="openNote" type="button" style="margin-top:30px">
+        写一张纸 <span class="arrow">↗</span>
+      </button>
+      <p class="micro" style="margin-top:12px" id="crumpleStatus">还没有纸。点上面按钮写第一张。</p>
+    </div>
+
+    <div class="crumple reveal" id="crumpleStage">
+      <span class="crumple-hint">DRAG / PRESS / CRUMPLE</span>
+      <button class="crumple-idle" id="stageIdle" type="button">
+        <span class="idle-sheet" aria-hidden="true"></span>
+        <b>这里还没有纸</b>
+        <small>点一下，写一件事再揉</small>
+      </button>
+      <div class="sheet" id="sheet" hidden>
+        <span class="crease"></span>
+        <p class="sheet-text" id="sheetText"></p>
+      </div>
+      <p class="counter" id="counter">已经揉了 <b>0</b> 次 · 也可以选择停在这里</p>
+      <div class="dispose" id="dispose" role="group" aria-label="选择如何处置这张纸">
+        <button data-fate="give" type="button"><span class="k">01</span>交给 Amore<small>GIVE IT</small></button>
+        <button data-fate="fly" type="button"><span class="k">02</span>轻轻飞走<small>LET IT GO</small></button>
+        <button data-fate="bury" type="button"><span class="k">03</span>埋进花盆<small>BURY IT</small></button>
+        <button data-fate="keep" type="button"><span class="k">04</span>暂时放下<small>PUT DOWN</small></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 呼吸 ============ -->
+<section class="section" id="act-04">
+  <div class="section-head reveal">
+    <p class="eyebrow eyebrow--lime">04 — JUST BE HERE</p>
+    <p class="eyebrow">什么都不做，也可以</p>
+  </div>
+
+  <div class="breath-section reveal">
+    <h2 class="display" style="text-align:center">跟着圆圈，<br><em>慢慢呼吸。</em></h2>
+    <p class="lead" style="text-align:center;margin-top:18px">
+      吸气 4 秒，停 4 秒，呼气 6 秒。不需要做得标准，觉得舒服就继续，觉得不舒服就停下。
+    </p>
+
+    <div class="breath-stage" id="breathStage">
+      <span class="breath-ring"></span>
+      <span class="breath-ring"></span>
+      <span class="breath-ring"></span>
+      <div class="breath-core" id="breathCore">慢慢吸气</div>
+    </div>
+    <p class="breath-note" id="breathNote">Amore 陪着你 · 0 秒</p>
+    <div class="breath-controls">
+      <button class="btn btn--solid" id="breathToggle" type="button">开始</button>
+      <button class="btn btn--ghost" id="breathStop" type="button">就到这里</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 情绪海报 ============ -->
+<section class="section" id="act-05">
+  <div class="section-head reveal">
+    <p class="eyebrow eyebrow--lime">05 — FEELING ON PAPER</p>
+    <p class="eyebrow">点开看看</p>
+  </div>
+  <div class="reveal">
+    <h2 class="display">每一种心情，<br>都有一张海报。</h2>
+    <p class="lead" style="margin-top:18px; max-width: 46em">
+      把这些天里的五种表情，印成五张海报。它们不是要你开心起来，只是替你说：这种心情，值得被认真地看见。
+    </p>
+    <div class="poster-grid" style="margin-top:30px">
+      <figure class="shot" data-group="poster" data-cats="poster" data-title="抑郁" data-desc="阴天 · 蓝色的你">
+        <img src="assets/img/posters/poster-depressed.webp" alt="AMORE 海报 · 抑郁">
+        <span class="zoom">＋</span>
+        <figcaption>01 · 抑郁</figcaption>
+      </figure>
+      <figure class="shot" data-group="poster" data-cats="poster" data-title="大笑" data-desc="彩虹 · 笑出声音的你">
+        <img src="assets/img/posters/poster-laugh.webp" alt="AMORE 海报 · 大笑">
+        <span class="zoom">＋</span>
+        <figcaption>02 · 大笑</figcaption>
+      </figure>
+      <figure class="shot" data-group="poster" data-cats="poster" data-title="愤怒" data-desc="刮风 · 气鼓鼓的你">
+        <img src="assets/img/posters/poster-angry.webp" alt="AMORE 海报 · 愤怒">
+        <span class="zoom">＋</span>
+        <figcaption>03 · 愤怒</figcaption>
+      </figure>
+      <figure class="shot" data-group="poster" data-cats="poster" data-title="高兴" data-desc="放晴 · 轻快起来的你">
+        <img src="assets/img/posters/poster-happy.webp" alt="AMORE 海报 · 高兴">
+        <span class="zoom">＋</span>
+        <figcaption>04 · 高兴</figcaption>
+      </figure>
+      <figure class="shot" data-group="poster" data-cats="poster" data-title="哭泣" data-desc="下雨 · 想哭的你">
+        <img src="assets/img/posters/poster-cry.webp" alt="AMORE 海报 · 哭泣">
+        <span class="zoom">＋</span>
+        <figcaption>05 · 哭泣</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 现实里 ============ -->
+<section class="section" id="act-06">
+  <div class="section-head reveal">
+    <p class="eyebrow eyebrow--lime">06 — OUT IN THE WORLD</p>
+    <p class="eyebrow">它也会出现在这些地方</p>
+  </div>
+  <div class="reveal">
+    <h2 class="display">走到街上，<br>它也在。</h2>
+    <p class="lead" style="margin-top:18px; max-width: 46em">
+      上海的天桥上、雨后的街角、傍晚的外滩。情绪不会因为换了地方就消失，但会有个人陪着你一起待一会儿。
+    </p>
+    <div class="scene-grid" style="margin-top:30px">
+      <figure class="shot" data-group="scene" data-cats="scene" data-title="白天的天桥" data-desc="愤怒 · 气鼓鼓地站在人潮里">
+        <img src="assets/img/scenes/scene-1.webp" alt="Amore 站在白天的天桥上">
+        <span class="zoom">＋</span>
+        <figcaption>01 · 白天的天桥</figcaption>
+      </figure>
+      <figure class="shot" data-group="scene" data-cats="scene" data-title="晴朗的江边" data-desc="大笑 · 笑成一团地跑过">
+        <img src="assets/img/scenes/scene-2.webp" alt="Amore 在晴朗的江边大笑">
+        <span class="zoom">＋</span>
+        <figcaption>02 · 晴朗的江边</figcaption>
+      </figure>
+      <figure class="shot" data-group="scene" data-cats="scene" data-title="黄昏的步道" data-desc="高兴 · 张开手往前走">
+        <img src="assets/img/scenes/scene-3.webp" alt="Amore 在黄昏的步道上">
+        <span class="zoom">＋</span>
+        <figcaption>03 · 黄昏的步道</figcaption>
+      </figure>
+      <figure class="shot" data-group="scene" data-cats="scene" data-title="雨后的街角" data-desc="抑郁 · 低着头站在雨里">
+        <img src="assets/img/scenes/scene-4.webp" alt="Amore 在雨后的街角">
+        <span class="zoom">＋</span>
+        <figcaption>04 · 雨后的街角</figcaption>
+      </figure>
+      <figure class="shot" data-group="scene" data-cats="scene" data-title="傍晚的外滩" data-desc="哭泣 · 望着亮起来的城市">
+        <img src="assets/img/scenes/scene-5.webp" alt="Amore 在傍晚的外滩">
+        <span class="zoom">＋</span>
+        <figcaption>05 · 傍晚的外滩</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 结尾 ============ -->
+<section class="closing reveal">
+  <p class="eyebrow eyebrow--lime">EVERY MOOD LEAVES A TRACE</p>
+  <h2>每一种天气，<br><em>都来过。</em></h2>
+  <p>没有分数，也不排名。你可以随时回来，也可以一直不来。Amore 会在这里。</p>
+  <div class="closing-actions">
+    <a class="btn btn--solid" href="journal.html">翻开情绪手记 <span class="arrow">↗</span></a>
+    <a class="btn btn--ghost" href="about.html">看看 Amore 是谁</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>AMORE © 2026 · 一个装得下坏情绪的房间</span>
+  <nav>
+    <a href="index.html">体验</a>
+    <a href="journal.html">手记</a>
+    <a href="about.html">角色</a>
+    <a href="gallery.html">视觉</a>
+  </nav>
+  <span>MADE FOR FEELING, NOT FOR PERFECT</span>
+</footer>
+
+<!-- ============ 写心事浮层 ============ -->
+<div class="modal" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="close-x" id="modalClose" type="button" aria-label="关闭">✕</button>
+    <p class="eyebrow eyebrow--lime">LET IT TAKE A SHAPE</p>
+    <h3 id="modalTitle">把焦虑，揉成一团。</h3>
+    <p>它在脑袋里待太久了。先把它放到这里。</p>
+    <textarea class="note-field" id="modalInput" maxlength="240"
+      placeholder="今天，有什么让你有点紧绷？"></textarea>
+    <p class="micro" style="margin:10px 0 16px">写你愿意写的。也可以不写。</p>
+    <button class="btn btn--solid" id="modalMake" type="button" style="width:100%;justify-content:center">
+      让它变成一团 <span class="arrow">↗</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>情绪手记 · AMORE</title>
+<meta name="description" content="你留下的天气都在这里。没有分数，也不排名。" />
+<link rel="icon" href="assets/favicon.png" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="bag-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.1 4.5 L18.3 3.4 L19.4 17.7 L17.9 16.4 L16.6 18.1 L15.2 16.5 L13.8 18.2 L12.4 16.6 L11 18.1 L9.6 16.5 L8.2 17.9 L6.8 16.4 L5.5 17.6 Z" fill="currentColor"/><path d="M9.3 7.3 L11.5 9.5 M11.5 7.3 L9.3 9.5" fill="none" stroke="#0a0a09" stroke-width="1.6" stroke-linecap="round"/><path d="M13.2 7.6 L15.4 9.8 M15.4 7.6 L13.2 9.8" fill="none" stroke="#0a0a09" stroke-width="1.6" stroke-linecap="round"/><path d="M10.4 12.7 q1.7 1.3 3.4 0" fill="none" stroke="#0a0a09" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span>AMORE<small>情绪房间</small></span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="index.html">体验 <span class="en">EXPERIENCE</span></a>
+    <a href="journal.html" aria-current="page">手记 <span class="en">JOURNAL</span></a>
+    <a href="about.html">角色 <span class="en">ABOUT</span></a>
+    <a href="gallery.html">视觉 <span class="en">VISUAL</span></a>
+  </nav>
+  <button class="sound-btn" id="soundToggle" aria-label="声音开关" data-on="false" type="button" aria-pressed="false">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="soundLabel">打开声音</span>
+  </button>
+</header>
+
+<main>
+  <section class="section page-head reveal">
+    <div class="eyebrow eyebrow--lime">Archive / Your weather</div>
+    <h1 class="display" style="font-size:clamp(38px,7vw,88px)">每种天气，<br />都来过。</h1>
+    <p class="lead" id="journalSummary">在 0 天里，留 0 次心情。没有好坏，也不排名。</p>
+    <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <a class="btn btn--ghost" href="index.html">回到房间<span class="arrow">→</span></a>
+      <button class="btn btn--ghost" type="button" id="exportBtn">导出手记<span class="arrow">↓</span></button>
+      <button class="btn btn--ghost" type="button" id="clearBtn">清空本机记录</button>
+    </div>
+    <p class="micro" style="margin-top:26px">这些手记只存在你这台设备的浏览器里，不会上传。清空即消失，请谨慎。</p>
+  </section>
+
+  <section class="section reveal">
+    <div class="journal-grid" id="journalGrid"></div>
+    <div class="empty" id="journalEmpty" hidden>
+      <svg class="bag-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.1 4.5 L18.3 3.4 L19.4 17.7 L17.9 16.4 L16.6 18.1 L15.2 16.5 L13.8 18.2 L12.4 16.6 L11 18.1 L9.6 16.5 L8.2 17.9 L6.8 16.4 L5.5 17.6 Z" fill="currentColor"/><path d="M9.3 7.3 L11.5 9.5 M11.5 7.3 L9.3 9.5" fill="none" stroke="#0a0a09" stroke-width="1.6" stroke-linecap="round"/><path d="M13.2 7.6 L15.4 9.8 M15.4 7.6 L13.2 9.8" fill="none" stroke="#0a0a09" stroke-width="1.6" stroke-linecap="round"/><path d="M10.4 12.7 q1.7 1.3 3.4 0" fill="none" stroke="#0a0a09" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <p>这里还是空的。<br />房间随时开着，去留一次心情也可以。</p>
+      <a class="btn btn--solid" href="index.html">去体验<span class="arrow">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="brand" style="font-size:13px">AMORE © 2026</span>
+  <nav aria-label="页脚">
+    <a href="index.html">体验</a>
+    <a href="about.html">角色</a>
+    <a href="gallery.html">视觉</a>
+  </nav>
+  <span class="micro">心情不需要被治好，只需要被看见</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/journal.js"></script>
+</body>
+</html>
